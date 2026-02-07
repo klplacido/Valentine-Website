@@ -1,0 +1,169 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Comic Sans MS', cursive;
+}
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;              /* 🔑 VERY IMPORTANT */
+  background: url("https://i.pinimg.com/originals/36/a3/cf/36a3cffbccd05e21336c4e418fe3d0e4.gif")
+    center center / cover no-repeat;
+}
+
+
+/* CENTER EVERYTHING */
+.wrapper {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ENVELOPE CONTAINER */
+#envelope {
+  position: relative;
+  width: 280px;
+  height: 180px;
+}
+
+
+
+/* ===== PINK ENVELOPE ===== */
+.envelope-front {
+  position: relative;
+  width: 280px;
+  height: 180px;
+}
+
+.envelope-body {
+  width: 100%;
+  height: 100%;
+  background: #ffb6c1;
+  border-radius: 15px;
+  position: absolute;
+  z-index: 1;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 100px solid #ff9eb5;  /* 🔑 changed from border-bottom */
+  z-index: 2;
+  transform-origin: bottom;         /* 🔑 flip from bottom now */
+  transition: 0.6s;
+}
+
+
+.heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  font-size: 42px;
+  color: hotpink;
+  z-index: 3;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -40%) scale(1); }
+  50% { transform: translate(-50%, -40%) scale(1.15); }
+  100% { transform: translate(-50%, -40%) scale(1); }
+}
+
+/* OPEN FLAP */
+#envelope.open .envelope-flap {
+  transform: rotateX(-180deg);
+}
+
+/* ===== LETTER ===== */
+/* ===== LETTER ===== */
+/* ===== LETTER ===== */
+#letter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.95);
+  padding: 25px;
+  border-radius: 20px;
+  width: 380px;
+  text-align: center;
+  z-index: 10;
+  opacity: 0;
+}
+
+/* Show letter with animation */
+#letter:not(.hidden) {
+  animation: pullOut 0.6s ease forwards;
+}
+
+@keyframes pullOut {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%); /* start perfectly centered */
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -60%); /* move just a little up */
+  }
+}
+
+
+.hidden {
+  display: none;
+}
+
+h1 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+h1 span {
+  color: hotpink;
+  font-weight: bold;
+}
+
+.photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid pink;
+  margin: 15px 0;
+}
+
+.buttons {
+  position: relative;
+  height: 90px;
+}
+
+button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: hotpink;
+  color: white;
+}
+
+#noBtn {
+  background: lightgray;
+  position: absolute;
+  right: 0;
+}
